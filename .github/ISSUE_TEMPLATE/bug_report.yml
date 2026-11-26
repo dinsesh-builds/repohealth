@@ -1,0 +1,19 @@
+name: Bug report
+description: Report a wrong score or a failed scan
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Public repo checked
+      placeholder: owner/repo
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Score you got, check you expected to pass, and any error message.
+    validations:
+      required: true

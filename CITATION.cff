@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: RepoHealth
+type: software
+authors:
+  - name: dinsesh-builds
+repository-code: https://github.com/dinsesh-builds/repohealth
+license: MIT
+keywords:
+  - github
+  - open-source
+  - repository
+  - checklist
+  - cli

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repohealth"
+version = "0.1.0"
+description = "Check a public GitHub repo for discoverability and community health"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+repohealth = "repohealth.cli:main"
+
+[tool.setuptools]
+packages = ["repohealth"]
