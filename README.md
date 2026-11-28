@@ -4,6 +4,10 @@ I built this after spending an afternoon adding the same missing files to severa
 
 RepoHealth checks a public GitHub repo against a list of fourteen things that make it easier to find and trust. It prints the score and tells you what is missing.
 
+![RepoHealth scoring SplitGuard at 90 out of 90](docs/cli-output.png)
+
+![Animated RepoHealth output](docs/demo.svg)
+
 ## Try it
 
 ```bash
@@ -54,6 +58,14 @@ repohealth owner/repo --json
 ```
 
 JSON output has the same numbers and the same missing list. Useful in a script.
+
+## Performance
+
+One scan makes six public API calls. Unauthenticated GitHub allows 60 requests an hour, so ten scans an hour is the practical ceiling without a token. A scan during this pass hit that limit and returned a clear error instead of a partial score.
+
+The tool does not download repositories. It reads metadata and root file listings only.
+
+See [SECURITY.md](SECURITY.md).
 
 ## Limits
 
