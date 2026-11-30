@@ -1,10 +1,12 @@
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from repohealth import evaluate
+from repohealth.health import fetch
 
 
 class HealthTests(unittest.TestCase):
@@ -30,6 +32,15 @@ class HealthTests(unittest.TestCase):
         report = evaluate({"repo": {}, "topic_count": 0})
         self.assertEqual(report["score"], 0)
         self.assertEqual(len(report["missing"]), 14)
+
+    def test_repo_name_cannot_contain_path_traversal(self):
+        # Assert rejection happens locally: a 404 from GitHub would also raise
+        # ValueError, which would make a weaker test pass on the old code.
+        for value in ("owner/../../users/someone", "../users/someone", "owner/repo?x=1", "owner"):
+            with patch("repohealth.health._get") as request:
+                with self.assertRaises(ValueError):
+                    fetch(value)
+                self.assertFalse(request.called, value)
 
     def test_too_many_topics_fails_topic_check(self):
         data = {"repo": {"description": "x"}, "topic_count": 21}

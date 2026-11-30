@@ -1,4 +1,5 @@
 import json
+import re
 import urllib.error
 import urllib.request
 
@@ -40,10 +41,16 @@ def _get(path, optional=False):
         raise ValueError("Could not reach GitHub: {}".format(exc)) from exc
 
 
+REPO_NAME = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+
+
 def fetch(owner_repo):
-    if "/" not in owner_repo:
-        raise ValueError("Use owner/repo")
-    base = "/repos/" + owner_repo.strip("/")
+    # The value is placed in an API path. Refuse traversal and URL syntax so
+    # this tool can only read the repository the caller asked for.
+    if not isinstance(owner_repo, str) or not REPO_NAME.fullmatch(owner_repo.strip()):
+        raise ValueError("Use owner/repo with letters, digits, dot, dash or underscore")
+    owner_repo = owner_repo.strip()
+    base = "/repos/" + owner_repo
 
     repo = _get(base)
     topics = _get(base + "/topics", optional=True) or {}
